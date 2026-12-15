@@ -28,5 +28,28 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build application artifact
+        run: zip application.zip app.py
+
+      - name: upload build artifact
+        uses: actions/upload-artifact@v5
+        with:
+           name: application-build
+           path: application.zip
+          
+  
       
      
+
+
+
+
+
